@@ -69,7 +69,7 @@ var IndexMapper = {
     var section = landingPage && landingPage.sections && landingPage.sections[0];
     if (!section || section.enabled !== true) return false;
 
-    return !this.isFromSameSite() && !this.isFromLinkedProperty(section);
+    return !this.isFromSameSite() && !this.isFromAdminPreview() && !this.isFromLinkedProperty(section);
   },
 
   getReferrerUrl: function() {
@@ -83,6 +83,13 @@ var IndexMapper = {
   isFromSameSite: function() {
     var ref = this.getReferrerUrl();
     return !!ref && ref.origin === window.location.origin;
+  },
+
+  // 어드민 미리보기 사이트(템플릿 미리보기)의 랜딩 카드를 눌러 온 경우.
+  // 미리보기에서도 카드는 실제 사이트 랜딩처럼 그 숙소 홈으로 가야 하므로 랜딩을 건너뛴다.
+  isFromAdminPreview: function() {
+    var ref = this.getReferrerUrl();
+    return !!ref && this.normalizeHost(ref.host) === 'sinbibook.github.io';
   },
 
   // 크로스 도메인 referrer 는 브라우저 기본 정책상 origin 만 오므로 호스트로만 비교한다 (www. 유무는 무시).
@@ -206,34 +213,15 @@ var IndexMapper = {
 
   // CON1: 핵심메시지 (signature 블록: 타이틀 + 이미지)
   mapCon1Section: function(data) {
-    var sections = data.homepage &&
-                   data.homepage.customFields &&
-                   data.homepage.customFields.pages &&
-                   data.homepage.customFields.pages.index &&
-                   data.homepage.customFields.pages.index.sections;
+    var con1 = HeaderFooterMapper.getCon1Content(data);
 
-    var signature = sections && sections[0] && sections[0].signature;
-
-    // 타이틀 매핑 (signature.title → span.travelFont)
     var titleEl = document.querySelector('.con1 span.travelFont');
-    if (titleEl && signature && signature.title) {
-      titleEl.textContent = signature.title;
-    }
+    if (titleEl) titleEl.textContent = con1.title;
 
-    // 이미지 매핑 (signature.images[isSelected].url)
     var imgEl = document.querySelector('[data-index-con1-image]');
     if (!imgEl) return;
-
-    var images = (signature && signature.images) || [];
-    if (images.length > 0) {
-      var selectedImg = images.find(function(img) { return img.isSelected; });
-      var imageUrl = (selectedImg && selectedImg.url) || (images[0] && images[0].url);
-
-      if (imageUrl) {
-        imgEl.src = imageUrl;
-      } else {
-        ImageHelpers.applyPlaceholder(imgEl);
-      }
+    if (con1.imageUrl) {
+      imgEl.src = con1.imageUrl;
     } else {
       ImageHelpers.applyPlaceholder(imgEl);
     }
@@ -646,7 +634,7 @@ var IndexMapper = {
 //   (t-template-A index-mapper.js 의 earlyLandingGate 와 같은 동작)
 (function earlyLandingGate() {
   if (window.top !== window.self) return;
-  if (IndexMapper.isFromSameSite()) return;
+  if (IndexMapper.isFromSameSite() || IndexMapper.isFromAdminPreview()) return;
 
   var reveal = window.__tplReveal;
   var decided = false;
