@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.16.0",
-    "generatedAt": "2026-12-31T00:26:04.917036861Z",
+    "version": "1.17.0",
+    "generatedAt": "2026-12-31T00:48:53.016053577Z",
     "templateType": "trip_l",
     "propertyId": "c28c1913-63a4-44aa-89bb-d17f74e48c33",
     "homepageId": "01a0a92d-7ecc-7914-8d8e-22d0a12d44d5"
@@ -1607,8 +1607,8 @@
       {
         "logo": [
           {
-            "id": "01a0a92d-ae65-7bfe-87d6-9e03310d8794",
-            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a0a92d-7ecc-7914-8d8e-22d0a12d44d5/logo/1789544726577-r6dgmio926.png",
+            "id": "01a2c992-3076-7d09-b621-a6c5b75bc2f6",
+            "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a0a92d-7ecc-7914-8d8e-22d0a12d44d5/logo/1798678130494-7lo6ltom43.png",
             "sortOrder": 0,
             "description": "",
             "isSelected": true,
@@ -1642,7 +1642,7 @@
                     "id": "01a1774f-0962-7957-87f8-b93b14a4b801",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a0a92d-7ecc-7914-8d8e-22d0a12d44d5/index_hero/1793003030245-v7rp7ghna6.jpg",
                     "sortOrder": 0,
-                    "description": "",
+                    "description": "힐링 카라반",
                     "isSelected": true,
                     "blockId": null
                   },
@@ -1650,7 +1650,7 @@
                     "id": "01a1774f-082c-77be-9434-39cc5c54309a",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a0a92d-7ecc-7914-8d8e-22d0a12d44d5/index_hero/1793003030207-s26n4s57yt.jpg",
                     "sortOrder": 1,
-                    "description": "",
+                    "description": "프라이빗",
                     "isSelected": true,
                     "blockId": null
                   },
@@ -1658,7 +1658,7 @@
                     "id": "01a1774f-0802-7deb-a370-e4ec1fc8e003",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a0a92d-7ecc-7914-8d8e-22d0a12d44d5/index_hero/1793003030250-3zlz6srlpi.jpg",
                     "sortOrder": 2,
-                    "description": "",
+                    "description": "휴식처",
                     "isSelected": true,
                     "blockId": null
                   },
@@ -2190,7 +2190,7 @@
           "sections": [
             {
               "hero": {
-                "title": "",
+                "title": "내가 머무는 공간",
                 "images": [
                   {
                     "id": "01a0a92d-af68-7926-8490-d4abab3d1459",
